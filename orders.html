@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单记录</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .title {
+      text-align: center;
+      margin: 20px 0;
+      color: #333;
+    }
+    .order-list {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .order-item {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    .order-item p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .empty {
+      text-align: center;
+      color: #999;
+      padding: 50px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2 class="title">用户订单记录</h2>
+  <div class="order-list" id="orderList">
+    <!-- 订单信息会通过JS动态加载 -->
+  </div>
+
+  <script>
+    // 从localStorage读取订单信息并显示
+    function loadOrders() {
+      const orderList = document.getElementById('orderList');
+      const orderInfo = localStorage.getItem('orderInfo');
+
+      if (!orderInfo) {
+        orderList.innerHTML = '<div class="empty">暂无订单信息</div>';
+        return;
+      }
+
+      // 解析订单信息
+      const order = JSON.parse(orderInfo);
+      orderList.innerHTML = `
+        <div class="order-item">
+          <p><strong>商品：</strong>${order.product}（¥${order.price}）</p>
+          <p><strong>姓名：</strong>${order.name}</p>
+          <p><strong>电话：</strong>${order.phone}</p>
+          <p><strong>地址：</strong>${order.address}</p>
+          <p><strong>提交时间：</strong>${order.time}</p>
+        </div>
+      `;
+    }
+
+    // 页面加载时显示订单
+    loadOrders();
+  </script>
+</body>
+</html>
